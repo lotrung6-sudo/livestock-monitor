@@ -320,7 +320,7 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
       <div><dt>Ngày</dt><dd class="num" id="vn-date">--/--/----</dd></div>
       <div id="vn-clock" title="Giờ GMT+7 (Việt Nam)"><dt>Giờ</dt><dd><span class="num" id="vn-time">--:--</span> GMT+7</dd></div>
       <div id="hn-weather" title="Thời tiết hiện tại ở Hà Nội (Open-Meteo)" hidden><dt>Hà Nội</dt><dd class="num" id="hn-temp"></dd></div>
-      <div><dt>Thời gian cập nhật</dt><dd class="num" id="updated">01/12/2026, 08:18 GMT+7</dd></div>
+      <div><dt>Thời gian cập nhật</dt><dd class="num" id="updated">02/12/2026, 08:17 GMT+7</dd></div>
     </dl>
   </header>
 
@@ -337,7 +337,7 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
   </section>
 
   <section class="sec" id="map-panel">
-    <div class="sec-l"><span class="sec-n">02</span><h2>Bản đồ dịch bệnh</h2><span class="sub" id="map-sub">Điểm nóng do cơ quan thú y và báo chí báo cáo, 9–11/2026. Rê chuột hoặc chạm vào điểm để xem chi tiết.</span></div>
+    <div class="sec-l"><span class="sec-n">02</span><h2>Bản đồ dịch bệnh</h2><span class="sub" id="map-sub">Điểm nóng do cơ quan thú y và báo chí báo cáo, 9–12/2026. Rê chuột hoặc chạm vào điểm để xem chi tiết.</span></div>
     <div class="sec-b">
       <div class="seg" role="group" aria-label="Vùng bản đồ" id="regions">
         <button type="button" data-r="global" aria-pressed="true">Toàn cầu</button>
@@ -459,6 +459,14 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
 
   /* ---------- NGUỒN ---------- */
   var SRC = {
+    ssCebu: { n: "SunStar Cebu – Ổ ASF ở Samboan (Cebu, Philippines) được tuyên bố khống chế", u: "https://www.sunstar.com.ph/cebu/samboan-asf-outbreak-contained" },
+    ntANI: { n: "Nicobar Times – Quần đảo Andaman & Nicobar (Ấn Độ) không có ổ ASF mới", u: "https://nicobartimes.com/local-news/no-fresh-outbreaks-of-african-swine-fever-reported-in-an-islands-ahvs-urges-farmers-and-public-to-remain-vigilant/" },
+    jknGanghwa: { n: "JKN – Thêm 4 trại bò ở Ganghwa nhiễm LMLM, Hàn Quốc lên 20 ổ năm 2026", u: "https://news.jkn.co.kr/editions/english/post/1131942" },
+    hbYecheon: { n: "The Herald Business – LMLM ở trại bò Hanwoo tại Yecheon (Hàn Quốc)", u: "https://mbiz.heraldcorp.com/article/10936103" },
+    fwnzMethVax: { n: "Farmers Weekly NZ – Vắc-xin giảm mê-tan có thể chứng minh khái niệm năm 2027", u: "https://www.farmersweekly.co.nz/technology/nz-methane-vaccine-trials-could-yield-results-in-2027/" },
+    tcsWillow: { n: "The Cattle Site (đăng lại tin của Viện FBN, Đức) – Lá liễu giảm khí thải từ nước tiểu bò", u: "https://www.thecattlesite.com/articles/willow-leaves-offer-potential-new-approach-to-managing-cattle-emissions" },
+    sedGyeongnam: { n: "Seoul Economic Daily – Gyeongnam chi 1,08 tỷ won cho 185 trại chăn nuôi các-bon thấp", u: "https://en.sedaily.com/society/2026/12/02/south-gyeongsang-pays-108-billion-won-to-185-low-carbon" },
+    politisFMD: { n: "Politis (Síp) – Hỗ trợ 3,5 triệu euro cho người lao động ở trại bị LMLM", u: "https://en.politis.com.cy/news/cy-news/1075651/eur35-million-in-support-for-workers-at-livestock-units-affected-by-foot-and-mouth-disease" },
     anPHvax: { n: "AgNavigator – Philippines tiêm vắc-xin ASF cho gần 500.000 con lợn", u: "https://www.agnavigator.com/Article/2026/11/19/philippines-vaccinates-nearly-500000-pigs-against-asf-as-it-races-to-rebuild-hog-sector/" },
     aeLivestock: { n: "Agence Europe – Các nước EU đặt điều kiện cho chiến lược chăn nuôi", u: "https://agenceurope.eu/en/bulletin/article/13989/9/member-states-set-their-conditions-for-eu-livestock-strategy" },
     dvmMRNA: { n: "dvm360 – Tổng quan: vắc-xin mRNA cho vật nuôi khó hơn cho người", u: "https://www.dvm360.com/view/new-review-why-adapting-mrna-vaccines-for-animals-is-harder-than-for-people" },
@@ -618,6 +626,10 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
 
   /* ---------- ĐIỂM NÓNG ---------- */
   var EV = [
+    { n: "Ganghwa, Incheon, Hàn Quốc (LMLM)", co: "Hàn Quốc", t: "fmd", sev: 2, lat: 37.70, lon: 126.44, d: "29/11/2026", x: "Thêm 4 trại bò trong vùng 3 km quanh các ổ cũ dương tính LMLM qua giám sát (24 con dương tính); Ganghwa có 8 ổ, cả nước 20 ổ năm 2026.", src: "jknGanghwa" },
+    { n: "Yecheon, Gyeongbuk, Hàn Quốc", co: "Hàn Quốc", t: "fmd", sev: 2, lat: 36.65, lon: 128.44, d: "13/11/2026", x: "Giám sát ngày 12/11 phát hiện 8 bò dương tính kháng nguyên LMLM ở trại Hanwoo 47 con, cách ổ đầu tiên (2/9) 2,8 km; Yecheon có 10 ổ trong năm.", src: "hbYecheon" },
+    { n: "Samboan, Cebu, Philippines", co: "Philippines", t: "asf", sev: 1, lat: 9.53, lon: 123.31, d: "01/12/2026", x: "ASF xác nhận ở 2 mẫu tại barangay Colase ngày 26/11; ngày 1/12 thú y tỉnh tuyên bố khống chế vì các mẫu còn lại âm tính.", src: "ssCebu" },
+    { n: "Sri Vijaya Puram và Car Nicobar, Ấn Độ", co: "Ấn Độ", t: "asf", sev: 1, lat: 11.62, lon: 92.73, d: "02/12/2026", x: "Sau ổ ASF gần đây ở Sri Vijaya Puram và Car Nicobar, cơ quan thú y cho biết chưa có ổ mới kể từ khi áp dụng biện pháp kiểm soát.", src: "ntANI" },
     { n: "Coimbatore, Tamil Nadu, Ấn Độ", co: "Ấn Độ", t: "hpai", sev: 1, lat: 11.02, lon: 76.96, d: "28/11/2026", x: "NIHSAD Bhopal xác nhận H5N1 ở một con cò ao chết ngày 18/11 gần đường Sathyamangalam (chim hoang dã).", src: "dtnCoimb" },
     { n: "Nochikkadu, Cuddalore, Tamil Nadu, Ấn Độ", co: "Ấn Độ", t: "hpai", sev: 2, lat: 11.68, lon: 79.78, d: "27/11/2026", x: "Phòng thí nghiệm trung ương ở Bhopal xác nhận cúm gia cầm ở trại tại Nochikkadu sau khi hơn 1.000 gà chết đột ngột; tiêu hủy khoảng 25.000 gà, niêm phong trại, cấm tái đàn 90 ngày.", src: "ntCuddalore" },
     { n: "Gần Wesham, Fylde, Lancashire, Anh", co: "Vương quốc Anh", t: "hpai", sev: 2, lat: 53.79, lon: -2.88, d: "26/11/2026", x: "Defra xác nhận H5N1 ở gia cầm thương phẩm gần Wesham (AIV2026/37); lập vùng bảo vệ 3 km, giám sát 10 km, toàn bộ gia cầm sẽ bị tiêu hủy.", src: "defraCT" },
@@ -734,6 +746,10 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
   /* Bản tin nhanh – Dịch bệnh: mỗi mục là MỘT tin riêng, một nguồn.
      d = ngày, t = loại bệnh (hpai|asf|fmd|human), x = nội dung ngắn (cả câu là link), src = khóa trong SRC */
   var BRIEF = [
+    { d: "29/11/2026", t: "fmd", x: "Hàn Quốc: thêm 4 trại bò ở Ganghwa nhiễm LMLM, cả nước 20 ổ trong năm 2026", src: "jknGanghwa" },
+    { d: "13/11/2026", t: "fmd", x: "Hàn Quốc: 8 bò dương tính LMLM ở trại Hanwoo tại Yecheon, ổ thứ 10 của huyện", src: "hbYecheon" },
+    { d: "01/12/2026", t: "asf", x: "Philippines: ổ ASF ở Samboan (Cebu) được tuyên bố khống chế sau khi mẫu còn lại âm tính", src: "ssCebu" },
+    { d: "02/12/2026", t: "asf", x: "Ấn Độ: Andaman & Nicobar chưa có ổ ASF mới sau đợt dịch ở Sri Vijaya Puram, Car Nicobar", src: "ntANI" },
     { d: "19/11/2026", t: "asf", x: "Philippines: đã tiêm 499.008 liều vắc-xin ASF; 236 barangay ở 23 tỉnh còn ổ dịch (22/10)", src: "anPHvax" },
     { d: "28/11/2026", t: "hpai", x: "Ấn Độ: H5N1 ở cò ao chết tại Coimbatore (Tamil Nadu); Cuddalore đã tiêu hủy hơn 100.000 gia cầm", src: "dtnCoimb" },
     { d: "27/11/2026", t: "hpai", x: "Ấn Độ: Cuddalore (Tamil Nadu) tiêu hủy khoảng 25.000 gà sau ổ cúm gia cầm mới ở Nochikkadu", src: "ntCuddalore" },
@@ -836,6 +852,10 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
   /* Bản tin nhanh – Chính sách & công nghệ: mỗi mục là MỘT tin riêng, một nguồn.
      d = ngày, c = lĩnh vực (policy|tech|amr|gen), x = nội dung ngắn (cả câu là link), src = khóa trong SRC */
   var BRIEF_POL = [
+    { d: "30/11/2026", c: "env", x: "New Zealand: vắc-xin giảm mê-tan cho bò có thể có kết quả thử nghiệm giữa–cuối 2027", src: "fwnzMethVax" },
+    { d: "12/11/2026", c: "env", x: "Đức: cho bò ăn lá liễu giảm tới 81% N2O và 14% amoniac từ nước tiểu (thí nghiệm)", src: "tcsWillow" },
+    { d: "02/12/2026", c: "env", x: "Hàn Quốc: Gyeongnam chi 1,08 tỷ won cho 185 trại chăn nuôi các-bon thấp", src: "sedGyeongnam" },
+    { d: "27/11/2026", c: "policy", x: "Síp: duyệt 3,5 triệu euro hỗ trợ người lao động ở trại chăn nuôi bị LMLM", src: "politisFMD" },
     { d: "30/11/2026", c: "tech", x: "Anh: ra mắt BirdBox – cảm biến, âm thanh và dữ liệu cảnh báo sớm vấn đề sức khỏe đàn gà đẻ", src: "pnBirdBox" },
     { d: "24/11/2026", c: "policy", x: "EU: bộ trưởng nông nghiệp ủng hộ chiến lược chăn nuôi nhưng không chấp nhận giảm đàn", src: "aeLivestock" },
     { d: "18/11/2026", c: "tech", x: "Tổng quan khoa học: vắc-xin mRNA cho vật nuôi vướng chi phí, độ bền miễn dịch và quy định", src: "dvmMRNA" },
@@ -1100,6 +1120,10 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
 
   /* ---------- TIN TỨC ---------- */
   var NEWS = [
+    { d: "29/11/2026", t: "fmd", h: "Hàn Quốc: thêm 4 trại bò ở Ganghwa nhiễm LMLM, cả nước lên 20 ổ trong năm", p: "Theo JKN, giám sát trong vùng 3 km quanh các ổ cũ ở Ganghwa (Incheon) phát hiện thêm 4 trại bò dương tính với 24 con; cả nước có 20 ổ năm 2026 (Yecheon 10, Ganghwa 8, Goyang 2). Việc tiêu hủy chờ đánh giá rủi ro; tuần tổng tẩy uế toàn quốc từ 30/11 đến 6/12 và tiêm phòng toàn bộ gia súc nhai lại ở Ganghwa, Ongjin từ 23/11 đến 24/12.", src: "jknGanghwa" },
+    { d: "13/11/2026", t: "fmd", h: "Hàn Quốc: LMLM ở trại bò Hanwoo tại Yecheon, Gyeongbuk", p: "Theo The Herald Business, giám sát ngày 12/11 phát hiện 8 bò dương tính kháng nguyên LMLM ở trại Hanwoo 47 con, cách trại có ổ đầu tiên (2/9) 2,8 km; bò không có triệu chứng. Việc tiêu hủy được hoãn để cách ly theo dõi; tỉnh kiểm tra lâm sàng 148 trại trong vùng khống chế, cả nước khi đó có 16 ổ LMLM trong năm.", src: "hbYecheon" },
+    { d: "01/12/2026", t: "asf", h: "Philippines: ổ dịch tả lợn châu Phi ở Samboan (Cebu) được tuyên bố khống chế", p: "Theo SunStar Cebu, ASF được xác nhận ở 2 mẫu tại barangay Colase ngày 26/11; sau 61 mẫu lấy khắp Samboan, các mẫu còn lại đều âm tính và thú y tỉnh tuyên bố khống chế ngày 1/12, không có barangay nào khác bị ảnh hưởng. Nguồn lây nghi do lợn sống đưa từ Negros; ba đô thị khác ở nam Cebu đang chờ kết quả xét nghiệm.", src: "ssCebu" },
+    { d: "02/12/2026", t: "asf", h: "Ấn Độ: Andaman & Nicobar chưa ghi nhận ổ ASF mới", p: "Theo Nicobar Times, sau ổ dịch tả lợn châu Phi gần đây ở một số khu vực Sri Vijaya Puram và Car Nicobar, Sở Chăn nuôi và Thú y đã tăng cường kiểm soát và cho biết chưa có ổ mới kể từ đó. Bài không nêu số lợn bị ảnh hưởng; người nuôi được yêu cầu báo ngay lợn chết bất thường và không bán, giết mổ hay vận chuyển lợn ốm.", src: "ntANI" },
     { d: "19/11/2026", t: "asf", h: "Philippines tiêm vắc-xin ASF cho gần 500.000 con lợn để khôi phục đàn", p: "Theo AgNavigator, Cục Công nghiệp Chăn nuôi (BAI) cho biết đã tiêm 499.008 trong số 500.000 liều vắc-xin ASF có sẵn cho giai đoạn 2024 – nửa đầu 2026, tại 54 trang trại ở bảy tỉnh, nhiều nhất là Tarlac (287.620 con), Batangas và Bulacan. Tính đến 22/10, ASF vẫn còn hoạt động ở 236 barangay thuộc 23 tỉnh; 716 thành phố/đô thị (khoảng 65% vùng từng bị ảnh hưởng) đã được chuyển sang vùng đệm hoặc vùng giám sát.", src: "anPHvax" },
     { d: "28/11/2026", t: "hpai", h: "Ấn Độ: H5N1 ở cò ao chết tại Coimbatore; Cuddalore tiếp tục tiêu hủy gia cầm", p: "Theo PTI (DT Next đăng lại), NIHSAD Bhopal xác nhận H5N1 ở một con cò ao chết ngày 18/11 gần đường Sathyamangalam, Coimbatore. Ở Cuddalore, hơn 25.000 gà tại trại thương phẩm Nochikkadu bị tiêu hủy, trại bị niêm phong và cấm tái đàn 90 ngày; theo các nguồn tin, hơn 100.000 gia cầm trong huyện đã bị tiêu hủy trong tháng qua.", src: "dtnCoimb" },
     { d: "27/11/2026", t: "hpai", h: "Ấn Độ: Cuddalore (Tamil Nadu) tiêu hủy khoảng 25.000 gà do ổ cúm gia cầm mới ở Nochikkadu", p: "Theo News Today, mẫu gửi phòng thí nghiệm trung ương ở Bhopal cho kết quả dương tính với cúm gia cầm tại một trại gà ở Nochikkadu, nơi hơn 1.000 con chết đột ngột; lực lượng phản ứng nhanh tiêu hủy khoảng 25.000 gà và chôn trong hố đã khử trùng, các trại bị niêm phong và cấm tái đàn 90 ngày. Trong tháng qua, các ổ dịch ở Krishnankuppam, Naduthittu và Thyagavalli đã khiến hơn 100.000 gia cầm trong huyện bị tiêu hủy.", src: "ntCuddalore" },
@@ -1210,6 +1234,10 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
     env: { n: "Môi trường", c: "#2fc6c6" }
   };
   var POL = [
+    { c: "env", d: "30/11/2026", org: "New Zealand · Lucidome Bio, ArkeaBio", h: "Vắc-xin giảm mê-tan cho bò đang thử nghiệm, có thể chứng minh khái niệm năm 2027", p: "Tại Hội nghị Sữa toàn cầu IDF ở Auckland, GS Paul Wood (Đại học Monash) cho biết bằng chứng khái niệm của vắc-xin mê-tan có thể hoàn tất năm 2027; ba công ty đang phát triển, trong đó Lucidome Bio và ArkeaBio thử nghiệm tại New Zealand, kết quả dự kiến giữa đến cuối 2027. Mục tiêu giảm ít nhất 30% mê-tan, có thể phải tiêm nhắc. Trạng thái: đang thử nghiệm, chưa được cấp phép; tác động tới năng suất chưa được chứng minh.", src: "fwnzMethVax" },
+    { c: "env", d: "12/11/2026", org: "Đức · Viện Sinh học Động vật Trang trại (FBN)", h: "Cho bò ăn lá liễu giúp giảm khí N2O và amoniac từ nước tiểu", p: "Nghiên cứu của FBN cùng các đại học Rostock, Munich và Vienna (đăng trên Agriculture, Ecosystems & Environment) cho thấy salicylat trong lá liễu làm giảm tới 81% nitơ oxit và 14% amoniac sinh ra từ nước tiểu bò trong 48 giờ, trong điều kiện thí nghiệm. Trạng thái: nghiên cứu; còn cần thử nghiệm thực địa, chiết xuất lá liễu làm phụ gia phân bón/phân chuồng đang được thử.", src: "tcsWillow" },
+    { c: "env", d: "02/12/2026", org: "Hàn Quốc · Tỉnh Gyeongsang Nam", h: "Gyeongnam chi 1,08 tỷ won cho 185 trại chăn nuôi các-bon thấp", p: "Theo chương trình nông nghiệp các-bon thấp, tỉnh trả trợ cấp cho 185 trại (30,9% trong khoảng 3,5 tỷ won cả nước): 982 triệu won cho 130 trại lợn và gà đẻ dùng thức ăn giảm nitơ, 87 triệu won cho 49 trại rút ngắn thời gian nuôi bò Hàn (biện pháp mới năm nay), 11 triệu won cho 6 trại xử lý phân. Tiền được chuyển về các địa phương vào đầu tháng 12.", src: "sedGyeongnam" },
+    { c: "policy", d: "27/11/2026", org: "Síp · Hội đồng Bộ trưởng", h: "Síp duyệt 3,5 triệu euro hỗ trợ người lao động ở trại chăn nuôi bị LMLM", p: "Hội đồng Bộ trưởng đã thông qua gói hỗ trợ ước tính 3,5 triệu euro cho người làm công và tự doanh ở các trại bị lở mồm long móng có ý định tái sản xuất, chi trả thu nhập trước đây và đóng góp quỹ tới 12 tháng kể từ khi trại dương tính hoặc khi tái đàn được 30%. Trạng thái: đã thông qua; nông dân đăng ký ý định tái sản xuất trước 30/12/2026.", src: "politisFMD" },
     { c: "tech", d: "30/11/2026", org: "Anh · FAI Farms / Đại học Newcastle", h: "Ra mắt BirdBox: hệ thống cảm biến và phân tích âm thanh cảnh báo sớm sức khỏe đàn gà đẻ", p: "Theo Poultry News, BirdBox do FAI Farms phát triển cùng Đại học Newcastle và các nhà sản xuất trứng, gộp dữ liệu nhiệt độ, độ ẩm, chất lượng không khí, ánh sáng, khối lượng gà, lượng nước/thức ăn, tỷ lệ chết và âm thanh trong chuồng để học trạng thái bình thường của từng đàn và cảnh báo khi có bất thường. Hệ thống được ra mắt ngày 26/11 và đã có cho người nuôi gà đẻ, gà hậu bị; dự án được Innovate UK tài trợ 3,2 triệu bảng trong ba năm. Theo nhà phát triển, bản thử nghiệm giúp tăng năng suất trung bình 3,5% và giảm 1,8% tỷ lệ chết (số liệu của nhà phát triển).", src: "pnBirdBox" },
     { c: "policy", d: "24/11/2026", org: "EU · Hội đồng Nông nghiệp (AGRIFISH)", h: "Bộ trưởng nông nghiệp EU ủng hộ chiến lược chăn nuôi kèm điều kiện không cắt giảm đàn", p: "Tại phiên họp AGRIFISH ngày 23/11, các bộ trưởng ủng hộ các biện pháp trong chiến lược chăn nuôi của EU và kế hoạch hành động về protein thực vật, nhưng nhấn mạnh mục tiêu bền vững không được làm giảm lợi nhuận hay số lượng vật nuôi. Cộng hòa Séc phản đối mọi yêu cầu bắt buộc giảm đàn, Ý muốn EU tăng nghiên cứu vắc-xin thú y giá rẻ, Slovakia đòi lộ trình lập pháp cụ thể. Trạng thái: thảo luận chính sách, chưa có quyết định; mục tiêu giảm 10% thâm hụt tự chủ protein vào năm 2035 vẫn đang được bàn.", src: "aeLivestock" },
     { c: "tech", d: "18/11/2026", org: "Quốc tế · Frontiers in Veterinary Science", h: "Tổng quan: đưa vắc-xin mRNA vào thú y khó hơn so với y tế người", p: "dvm360 tóm tắt một bài tổng quan trên Frontiers in Veterinary Science phân tích vắc-xin mRNA cho ASF, PRRS, coronavirus động vật và pestivirus. Một số ứng viên cho kết quả tiền lâm sàng khả quan (ví dụ một vắc-xin đa epitope PRRS đạt 80% tỷ lệ sống), nhưng miễn dịch hiện chỉ kéo dài 3–6 tháng và giá cao hơn hơn 10 lần vắc-xin thông thường. Về quy định, EMA đã đưa dự thảo hướng dẫn ra lấy ý kiến 6 tháng từ tháng 2/2026; vắc-xin LMLM mRNA của bang New South Wales (Úc) vẫn đang được APVMA xem xét.", src: "dvmMRNA" },
