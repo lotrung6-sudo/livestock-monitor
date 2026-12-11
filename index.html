@@ -320,7 +320,7 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
       <div><dt>Ngày</dt><dd class="num" id="vn-date">--/--/----</dd></div>
       <div id="vn-clock" title="Giờ GMT+7 (Việt Nam)"><dt>Giờ</dt><dd><span class="num" id="vn-time">--:--</span> GMT+7</dd></div>
       <div id="hn-weather" title="Thời tiết hiện tại ở Hà Nội (Open-Meteo)" hidden><dt>Hà Nội</dt><dd class="num" id="hn-temp"></dd></div>
-      <div><dt>Thời gian cập nhật</dt><dd class="num" id="updated">10/12/2026, 08:29 GMT+7</dd></div>
+      <div><dt>Thời gian cập nhật</dt><dd class="num" id="updated">11/12/2026, 08:22 GMT+7</dd></div>
     </dl>
   </header>
 
@@ -459,6 +459,10 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
 
   /* ---------- NGUỒN ---------- */
   var SRC = {
+    tbsCtg: { n: "The Business Standard – Cúm gia cầm ở trại gia cầm nhà nước tại Khulshi, Chattogram (Bangladesh), tiêu hủy hơn 1.000 gà", u: "https://www.tbsnews.net/bangladesh/health/bird-flu-detected-chattogram-government-farm-over-1000-chickens-culled-1629526" },
+    dtnFarmBill: { n: "DTN – Quốc hội Mỹ công bố thỏa thuận dự luật nông nghiệp (ghi nhãn xuất xứ thịt bò, Prop 12)", u: "https://www.dtnpf.com/agriculture/web/ag/columns/washington-insider/article/2026/12/07/congress-unveils-farm-bill-deal-e15" },
+    ncnTrace: { n: "NOCUTNEWS – Hàn Quốc hoàn tất kiểm tra đồng loạt 10.000 trại bò, cập nhật dữ liệu truy xuất", u: "https://en.nocutnews.co.kr/news/6618391" },
+    dtnTNportal: { n: "DT Next – Tamil Nadu (Ấn Độ) mở cổng trực tuyến cho hai chương trình chăn nuôi", u: "https://www.dtnext.in/news/tamilnadu/tn-govt-launches-portal-for-2-livestock-schemes" },
     rteCavan: { n: "RTÉ – Ổ cúm gia cầm đầu tiên năm 2026 ở trang trại gia cầm thương phẩm tại hạt Cavan (Ireland)", u: "https://www.rte.ie/news/ulster/2026/1209/1602344-bird-flu/" },
     twaASF: { n: "The Wave Andaman – Nam Andaman (Ấn Độ) công bố ổ dịch tả lợn châu Phi, tiêu hủy lợn trong bán kính 1 km", u: "https://thewaveandaman.com/african-swine-fever-outbreak-south-andaman-pig-culling/" },
     gapHK: { n: "The Poultry Site – Hồng Kông tạm ngừng nhập khẩu gia cầm từ một số vùng của Canada và Anh do cúm gia cầm H5N1", u: "https://www.thepoultrysite.com/news/2026/12/hong-kong-suspends-poultry-imports-from-parts-of-canada-and-uk" },
@@ -686,6 +690,7 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
 
   /* ---------- ĐIỂM NÓNG ---------- */
   var EV = [
+    { n: "Khulshi, Chattogram, Bangladesh", co: "Bangladesh", t: "hpai", sev: 2, lat: 22.36, lon: 91.80, d: "10/12/2026", x: "Cúm gia cầm độc lực cao xác nhận (phòng thí nghiệm Cục Chăn nuôi, Dhaka) ở trại gia cầm khu vực của nhà nước; hơn 1.000 gà Fayoumi ở chuồng số 1 bị tiêu hủy, 8 chuồng còn lại được giám sát.", src: "tbsCtg" },
     { n: "Hạt Cavan, Ireland", co: "Ireland", t: "hpai", sev: 2, lat: 53.99, lon: -7.36, d: "09/12/2026", x: "Xác nhận ổ cúm gia cầm đầu tiên năm 2026 ở một trang trại gia cầm thương phẩm khá lớn tại Cavan; lập vùng bảo vệ 3 km và vùng giám sát 10 km.", src: "rteCavan" },
     { n: "Lal Pahar, Chouldari, Nam Andaman, Ấn Độ", co: "Ấn Độ", t: "asf", sev: 2, lat: 11.64, lon: 92.66, d: "07/12/2026", x: "Viện ICAR-NIHSAD (Bhopal) xác nhận dịch tả lợn châu Phi ở một trại lợn; tiêu hủy toàn bộ lợn trong bán kính 1 km, cấm vận chuyển lợn và thịt lợn, cả Nam Andaman thành vùng giám sát.", src: "twaASF" },
     { n: "Sulawesi, Indonesia (lợn rừng)", co: "Indonesia", t: "asf", sev: 2, lat: 0.58, lon: 123.9, d: "06/12/2026", x: "Sách Đỏ IUCN (công bố 3/12): dịch tả lợn châu Phi đã lan tới mọi đảo lớn của Indonesia, nhiều quần thể lợn rừng giảm tới 100%; babirusa Sulawesi bị xếp cực kỳ nguy cấp.", src: "starIUCN" },
@@ -829,6 +834,7 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
   /* Bản tin nhanh – Dịch bệnh: mỗi mục là MỘT tin riêng, một nguồn.
      d = ngày, t = loại bệnh (hpai|asf|fmd|human), x = nội dung ngắn (cả câu là link), src = khóa trong SRC */
   var BRIEF = [
+    { d: "10/12/2026", t: "hpai", x: "Bangladesh: cúm gia cầm ở trại nhà nước tại Chattogram, tiêu hủy hơn 1.000 gà", src: "tbsCtg" },
     { d: "09/12/2026", t: "hpai", x: "Ireland: ổ cúm gia cầm đầu tiên năm 2026 ở trang trại thương phẩm tại Cavan, lập vùng 3 km và 10 km", src: "rteCavan" },
     { d: "07/12/2026", t: "asf", x: "Ấn Độ: ASF ở trại lợn tại Nam Andaman, tiêu hủy toàn bộ lợn trong bán kính 1 km", src: "twaASF" },
     { d: "07/12/2026", t: "hpai", x: "Hồng Kông tạm ngừng nhập gia cầm, trứng từ Québec (Canada) và hai vùng của Anh do H5N1", src: "gapHK" },
@@ -961,6 +967,9 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
   /* Bản tin nhanh – Chính sách & công nghệ: mỗi mục là MỘT tin riêng, một nguồn.
      d = ngày, c = lĩnh vực (policy|tech|amr|gen), x = nội dung ngắn (cả câu là link), src = khóa trong SRC */
   var BRIEF_POL = [
+    { d: "08/12/2026", c: "policy", x: "Hàn Quốc hoàn tất kiểm tra đồng loạt khoảng 10.000 trại bò, chuẩn hóa dữ liệu truy xuất", src: "ncnTrace" },
+    { d: "07/12/2026", c: "policy", x: "Mỹ: thỏa thuận dự luật nông nghiệp có ghi nhãn xuất xứ thịt bò nhập khẩu, giữ Prop 12", src: "dtnFarmBill" },
+    { d: "28/11/2026", c: "policy", x: "Tamil Nadu (Ấn Độ) nhận hồ sơ trực tuyến chương trình tặng dê, bò sữa đến 17/12", src: "dtnTNportal" },
     { d: "09/12/2026", c: "policy", x: "EU đề xuất cấm nuôi gia cầm trong lồng sau 12 năm, dừng tiêu hủy gà trống con sau 5 năm", src: "euroCage" },
     { d: "08/12/2026", c: "tech", x: "Mỹ: ĐH Connecticut nhận 4,15 triệu USD nghiên cứu methionine sinh học từ vi tảo cho gà", src: "fsUConn" },
     { d: "05/12/2026", c: "amr", x: "WOAH: 1/5 nước thành viên vẫn dùng kháng sinh kích thích tăng trưởng, kêu gọi cấm", src: "nanWOAH" },
@@ -1264,6 +1273,7 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
 
   /* ---------- TIN TỨC ---------- */
   var NEWS = [
+    { d: "10/12/2026", t: "hpai", h: "Bangladesh: cúm gia cầm ở trại gia cầm nhà nước tại Chattogram, hơn 1.000 gà bị tiêu hủy", p: "Theo The Business Standard ngày 10/12, phòng thí nghiệm của Cục Chăn nuôi ở Dhaka xác nhận cúm gia cầm độc lực cao ở trại gia cầm khu vực của nhà nước tại Khulshi (Chattogram); hơn 1.000 gà Fayoumi khoảng 6 tháng tuổi ở chuồng số 1 bị tiêu hủy và chôn lấp. Trại có hơn 8.000 con trước dịch; 8 chuồng còn lại được giám sát, siết khử trùng, nguồn lây chưa xác định.", src: "tbsCtg" },
     { d: "09/12/2026", t: "hpai", h: "Ireland: ổ cúm gia cầm đầu tiên của năm 2026 ở trang trại gia cầm thương phẩm tại hạt Cavan", p: "Theo RTÉ ngày 9/12, cúm gia cầm được xác nhận ở một trang trại gia cầm thương phẩm khá lớn tại hạt Cavan, ổ đầu tiên ở trang trại thương phẩm của Ireland trong năm 2026 (năm ngoái có 5 ổ); vùng bảo vệ 3 km và vùng giám sát 10 km được thiết lập. Lệnh nuôi nhốt bắt buộc với mọi đàn gia cầm thương phẩm và chim nuôi có hiệu lực từ 23/11; giới chức lo ngại vì mật độ trang trại gia cầm cao ở vùng giáp ranh Cavan/Monaghan.", src: "rteCavan" },
     { d: "07/12/2026", t: "asf", h: "Ấn Độ: dịch tả lợn châu Phi ở Nam Andaman, tiêu hủy lợn trong bán kính 1 km", p: "Theo The Wave Andaman ngày 7/12, Viện ICAR-NIHSAD (Bhopal) xác nhận dịch tả lợn châu Phi trên mẫu từ một trại lợn ở Lal Pahar, Chouldari (Nam Andaman); khu vực được công bố là tâm dịch và toàn bộ lợn trong bán kính 1 km phải tiêu hủy, chôn sâu hoặc đốt dưới giám sát thú y. Cấm đưa lợn sống, thịt lợn và sản phẩm liên quan ra vào vùng nhiễm; toàn bộ Nam Andaman (trừ Swaraj Dweep, Shaheed Dweep và Little Andaman) là vùng giám sát cho tới khi có lệnh mới.", src: "twaASF" },
     { d: "07/12/2026", t: "hpai", h: "Hồng Kông tạm ngừng nhập khẩu gia cầm từ một số vùng của Canada và Anh do cúm gia cầm H5N1", p: "Theo The Poultry Site ngày 7/12, Trung tâm An toàn Thực phẩm Hồng Kông (CFS) tạm ngừng ngay việc nhập khẩu thịt và sản phẩm gia cầm, kể cả trứng, từ đô thị vùng Les Maskoutains (Québec, Canada), huyện North Yorkshire và huyện East Lindsey (Lincolnshire, Anh) sau khi WOAH được thông báo các ổ cúm gia cầm độc lực cao H5N1. Chín tháng đầu năm Hồng Kông không nhập thịt, trứng gia cầm từ Canada, còn từ Anh nhập khoảng 680 tấn thịt gia cầm và khoảng 220.000 quả trứng.", src: "gapHK" },
@@ -1403,6 +1413,9 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
     env: { n: "Môi trường", c: "#2fc6c6" }
   };
   var POL = [
+    { c: "policy", d: "08/12/2026", org: "Hàn Quốc · Bộ Nông nghiệp, Thực phẩm và Nông thôn (MAFRA)", h: "Hàn Quốc hoàn tất kiểm tra đồng loạt khoảng 10.000 trại bò để chuẩn hóa dữ liệu truy xuất nguồn gốc", p: "Theo NOCUTNEWS ngày 8/12, từ tháng 6 đến tháng 10 Bộ Nông nghiệp đối chiếu dữ liệu truy xuất của khoảng 76.000 trại bò và kiểm tra khoảng 10.000 trại có báo cáo đáng ngờ, phát hiện các lỗi như thiếu hoặc tráo thẻ tai, chuyển nhượng không khai báo. Bộ áp dụng ba bước: tự khắc phục, kiểm tra đồng loạt, rồi thanh tra liên ngành cùng chính quyền địa phương và Viện Đánh giá Chất lượng Sản phẩm Chăn nuôi Hàn Quốc; 6 trại bị phạt. Trạng thái: đã hoàn tất, bộ cho biết sẽ tiếp tục đào tạo và kiểm tra.", src: "ncnTrace" },
+    { c: "policy", d: "07/12/2026", org: "Mỹ · Quốc hội", h: "Mỹ: Quốc hội công bố thỏa thuận dự luật nông nghiệp, có ghi nhãn xuất xứ thịt bò nhập khẩu và giữ nguyên Prop 12", p: "Theo DTN ngày 7/12, văn bản thỏa thuận 1.370 trang giữa Hạ viện và Thượng viện yêu cầu ghi nhãn nước xuất xứ bắt buộc cho một số thịt bò nhập khẩu bán lẻ, kể cả thịt bò xay có thành phần nhập khẩu, USDA có một năm để ra quy định; Prop 12 của California được giữ nguyên, đạo luật Save Our Bacon bị loại. Văn bản cũng cho phép chủ chợ đấu giá gia súc có lợi ích trong doanh nghiệp giết mổ dưới một quy mô giết mổ nhất định. Trạng thái: chưa thông qua; hai viện có hạn đến 11/12 để thông qua nghị quyết chi tiêu tạm thời mà dự luật có thể đi kèm.", src: "dtnFarmBill" },
+    { c: "policy", d: "28/11/2026", org: "Ấn Độ · Sở Chăn nuôi bang Tamil Nadu", h: "Tamil Nadu (Ấn Độ) mở cổng trực tuyến cho chương trình tặng dê và bò sữa miễn phí", p: "Theo DT Next ngày 28/11, Sở Chăn nuôi bang Tamil Nadu ra mắt cổng tnahschemes.tn.gov.in nhận hồ sơ trực tuyến (qua các trung tâm e-seva) cho Chương trình nuôi dê Vetri Magalir và Chương trình phát bò sữa miễn phí. Giai đoạn đầu dự kiến phát 5 con dê cho mỗi người trong 30.000 phụ nữ và một con bò sữa cho mỗi người trong 10.000 người hưởng lợi ở 100 khối hành chính. Trạng thái: đang nhận hồ sơ đến 17/12, sau đó thẩm định và kiểm tra thực địa, dự kiến phát vào dịp lễ Pongal.", src: "dtnTNportal" },
     { c: "policy", d: "09/12/2026", org: "EU · Ủy ban châu Âu", h: "EU đề xuất cấm nuôi gia cầm trong lồng, cho nông dân 12 năm để chuyển đổi", p: "Theo Euronews, ngày 9/12 Ủy ban châu Âu công bố đề xuất loại bỏ nuôi gia cầm trong lồng trong vòng 12 năm kể từ khi luật có hiệu lực và chấm dứt việc tiêu hủy hàng loạt gà trống con sau 5 năm chuyển tiếp; gà giống ngành trứng và trang trại nhỏ được miễn, hàng nhập khẩu phải đáp ứng tiêu chuẩn phúc lợi của EU. Hiện khoảng 300 triệu lợn, gà và vật nuôi khác ở EU bị nuôi trong lồng, hơn 330 triệu gà trống con bị tiêu hủy mỗi năm; một đề xuất tương tự cho lợn dự kiến năm 2027. Trạng thái: đề xuất, cần Hội đồng và Nghị viện châu Âu thông qua.", src: "euroCage" },
     { c: "tech", d: "08/12/2026", org: "Mỹ · Đại học Connecticut / USDA", h: "Đại học Connecticut nghiên cứu methionine sinh học từ vi tảo cho thức ăn gia cầm", p: "Theo bài của Đại học Connecticut đăng trên Feedstuffs, nhóm của PGS Yangchao Luo nhận hai khoản tài trợ USDA tổng cộng 4,15 triệu USD để phát triển chất bổ sung methionine từ vi tảo cho gia cầm: một lò phản ứng giá rẻ sản xuất tại trang trại và một lò lên men chính xác dùng hai chủng vi tảo đạt chứng nhận hữu cơ. Dự án sẽ thử nghiệm với cơ sở gia cầm hữu cơ của USDA ARS ở Arkansas; trạng thái: giai đoạn nghiên cứu, chưa có sản phẩm thương mại.", src: "fsUConn" },
     { c: "amr", d: "05/12/2026", org: "Quốc tế · WOAH / Nigeria", h: "WOAH kêu gọi các nước chấm dứt dùng kháng sinh kích thích tăng trưởng vật nuôi", p: "Theo Thông tấn xã Nigeria (NAN), tại họp báo ở Abuja nhân Tuần lễ Nhận thức AMR, đại diện WOAH cho biết báo cáo mới nhất ghi nhận lượng kháng sinh dùng cho động vật toàn cầu giảm 3%, nhưng cứ 5 nước thành viên thì 1 nước vẫn dùng kháng sinh kích thích tăng trưởng và các nước này dùng nhiều hơn 45% so với nước chỉ dùng để điều trị; WOAH khuyến nghị cấm dùng cho mục đích này. Bộ Phát triển Chăn nuôi Nigeria cho biết đang xây dựng kế hoạch giám sát tồn dư cho gia cầm, cá, thịt bò, mật ong, sữa; trạng thái: khuyến nghị của WOAH, kế hoạch của Nigeria đang soạn thảo.", src: "nanWOAH" },
