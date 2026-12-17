@@ -320,7 +320,7 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
       <div><dt>Ngày</dt><dd class="num" id="vn-date">--/--/----</dd></div>
       <div id="vn-clock" title="Giờ GMT+7 (Việt Nam)"><dt>Giờ</dt><dd><span class="num" id="vn-time">--:--</span> GMT+7</dd></div>
       <div id="hn-weather" title="Thời tiết hiện tại ở Hà Nội (Open-Meteo)" hidden><dt>Hà Nội</dt><dd class="num" id="hn-temp"></dd></div>
-      <div><dt>Thời gian cập nhật</dt><dd class="num" id="updated">16/12/2026, 08:17 GMT+7</dd></div>
+      <div><dt>Thời gian cập nhật</dt><dd class="num" id="updated">17/12/2026, 08:31 GMT+7</dd></div>
     </dl>
   </header>
 
@@ -459,6 +459,10 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
 
   /* ---------- NGUỒN ---------- */
   var SRC = {
+    desmogSPS: { n: "DeSmog – Anh siết dùng kháng sinh ở trang trại theo thỏa thuận SPS mới với EU", u: "https://www.desmog.com/2026/12/16/uk-moves-to-close-antibiotics-loophole-on-farms-under-new-eu-deal/" },
+    mpiFMDdairy: { n: "MPI (New Zealand) – Thông báo chuẩn bị ứng phó lở mồm long móng cho nguyên liệu sữa xuất khẩu", u: "https://www.mpi.govt.nz/consultations/draft-animal-products-notice-dairy-preparedness-and-response-foot-and-mouth-disease-incursion-regulated-control-scheme" },
+    hbAIfeedback: { n: "The Herald Business – Hàn Quốc: mô hình AI chỉ ra chênh lệch giá đấu bò Hanwoo cùng hạng 1++", u: "https://mbiz.heraldcorp.com/article/10963523" },
+    hbAXplan: { n: "The Herald Business – Viện Đánh giá Chất lượng Sản phẩm Chăn nuôi Hàn Quốc tăng tốc chuyển đổi AI năm 2027", u: "https://mbiz.heraldcorp.com/article/10955302" },
     nbcLebanon: { n: "NBC10 Philadelphia – Pennsylvania xác nhận cúm gia cầm ở trại 40.000 gà đẻ tại hạt Lebanon, ca đầu tiên sau 5 tháng", u: "https://www.nbcphiladelphia.com/news/health/pennsylvania-bird-flu-case-lebanon-county-farm/4512503/" },
     guMakhanda: { n: "GroundUp (AllAfrica) – Makhanda (Nam Phi) chưa dỡ cách ly khi lở mồm long móng lan rộng", u: "https://allafrica.com/stories/202612140259.html" },
     statReassort: { n: "STAT – Cúm mùa và H5N1 cùng bùng phát ở Tây Bắc Mỹ làm tăng nguy cơ tái tổ hợp gen", u: "https://www.statnews.com/2026/12/14/flu-virus-reassortment-warning-bird-flu-seasonal-flu-human-transmission/" },
@@ -700,7 +704,7 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
     defraNam: { n: "Defra – Đánh giá sơ bộ LMLM ở Namibia, 16/10/2026", u: "https://assets.publishing.service.gov.uk/media/6ad5f168e5db84746b4797dc/FMD_in_Namibia__1.pdf" },
     tribPH: { n: "Daily Tribune – Philippines đẩy nhanh tiêm vắc-xin ASF", u: "https://tribune.net.ph/2026/11/16/da-fast-tracks-asf-jabs-to-revive-hog-industry" },
     starLao: { n: "The Star – Lào tăng tốc chống ASF", u: "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/26/laos-accelerates-efforts-to-curb-african-swine-fever-spread" },
-    faoASF: { n: "FAO – Cập nhật ASF châu Á – Thái Bình Dương, 15/10/2026", u: "https://www.fao.org/animal-health/situation-updates/asf-in-asia-pacific" },
+    faoASF: { n: "FAO – Cập nhật ASF châu Á – Thái Bình Dương (bản 15/10/2026 và 19/11/2026)", u: "https://www.fao.org/animal-health/situation-updates/asf-in-asia-pacific" },
     baChina: { n: "Brasilagro – LMLM ở lợn tại Trùng Khánh (Trung Quốc)", u: "https://brasilagro.com.br/conteudo/china-registra-caso-de-febre-aftosa-em-suinos.html" },
     ecdcH9: { n: "ECDC – Ca cúm A(H9N2) trên người ở Trung Quốc", u: "https://www.ecdc.europa.eu/en/epipulse_event/2097" },
     heraldGJ: { n: "Korea Herald – Cúm gia cầm ở Gyeongju", u: "https://mbiz.heraldcorp.com/article/10939037" },
@@ -726,6 +730,8 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
 
   /* ---------- ĐIỂM NÓNG ---------- */
   var EV = [
+    { n: "Philippines (Cebu và nhiều tỉnh khác)", co: "Philippines", t: "asf", sev: 2, lat: 10.32, lon: 123.89, d: "06/11/2026", x: "Báo cáo FAO (cập nhật 19/11/2026): tính đến 6/11/2026, 157 barangay thuộc 77 thành phố/đô thị ở 21 tỉnh có ca ASF đang hoạt động; tháng 10 ghi nhận ca bệnh ở thành phố Cebu và Bayambang (Pangasinan).", src: "faoASF" },
+    { n: "Finschhafen, Morobe, Papua New Guinea", co: "Papua New Guinea", t: "asf", sev: 1, lat: -6.60, lon: 147.85, d: "09/2026", x: "Báo cáo FAO (cập nhật 19/11/2026): nghi ASF làm chết 33 con lợn ở các làng Beremu và Burang, huyện Finschhafen (tháng 9/2026), đang chờ kết quả xét nghiệm; trước đó có ca ở tỉnh Madang (7/2026).", src: "faoASF" },
     { n: "Hạt Lebanon, Pennsylvania, Mỹ", co: "Mỹ", t: "hpai", sev: 2, lat: 40.34, lon: -76.41, d: "14/12/2026", x: "Bộ Nông nghiệp Pennsylvania xác nhận cúm gia cầm ở trang trại thương phẩm có 40.000 gà đẻ, lần phát hiện đầu tiên của bang sau 5 tháng; cách ly trang trại và mọi cơ sở gia cầm trong bán kính 6 dặm.", src: "nbcLebanon" },
     { n: "Makhanda, Đông Cape, Nam Phi (cập nhật 14/12)", co: "Nam Phi", t: "fmd", sev: 2, lat: -33.28, lon: 26.57, d: "14/12/2026", x: "Makhanda bị cách ly từ 1/12, chưa có ngày kết thúc; gần 10.600 con bò được tiêm vắc-xin trong bán kính khoảng 50 km, cấm di chuyển động vật móng chẻ, các phiên đấu giá bị hoãn.", src: "guMakhanda" },
     { n: "Huyện Na Mom, Songkhla, Thái Lan", co: "Thái Lan", t: "fmd", sev: 1, lat: 6.97, lon: 100.55, d: "29/11/2026", x: "Nông dân báo khoảng 100 con bò chết, nghi do lở mồm long móng, và đề nghị cơ quan chăn nuôi điều tra; theo hiệp hội chăn nuôi lợn miền Nam, chưa có ổ LMLM nào được báo cáo chính thức.", src: "ksSongkhla" },
@@ -1035,6 +1041,10 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
   /* Bản tin nhanh – Chính sách & công nghệ: mỗi mục là MỘT tin riêng, một nguồn.
      d = ngày, c = lĩnh vực (policy|tech|amr|gen), x = nội dung ngắn (cả câu là link), src = khóa trong SRC */
   var BRIEF_POL = [
+    { d: "16/12/2026", c: "amr", x: "Anh sẽ cấm kháng sinh phòng bệnh cho cả nhóm vật nuôi khi thỏa thuận SPS với EU có hiệu lực (dự kiến 3/2028)", src: "desmogSPS" },
+    { d: "11/12/2026", c: "policy", x: "New Zealand: thông báo chuẩn bị ứng phó LMLM cho nguyên liệu sữa xuất khẩu đến mốc hiệu lực 11/12/2026", src: "mpiFMDdairy" },
+    { d: "09/12/2026", c: "tech", x: "Hàn Quốc: AI chỉ ra chênh lệch giá đấu trung bình 3,82 triệu won/con ở bò Hanwoo cùng hạng 1++", src: "hbAIfeedback" },
+    { d: "01/12/2026", c: "tech", x: "Hàn Quốc: viện đánh giá chất lượng chăn nuôi lên kế hoạch nền tảng AI tích hợp, mở rộng GPU năm 2027", src: "hbAXplan" },
     { d: "15/12/2026", c: "tech", x: "Hàn Quốc: tỷ lệ chấm điểm thịt bò bằng AI tăng từ 9,1% lên 49,4%, hướng tới áp dụng toàn bộ từ 2028", src: "ncAIGrade" },
     { d: "11/12/2026", c: "env", x: "California: Dairy Plus trao 38,5 triệu USD cho 31 dự án xử lý phân bò sữa, triển khai từ 3/2027", src: "fdDairyPlus" },
     { d: "08/12/2026", c: "policy", x: "EU: cho phép phụ gia Bacillus velezensis dùng cùng 4 thuốc cầu trùng cho gia cầm, lợn", src: "eurlexBvel" },
@@ -1517,6 +1527,10 @@ table.al tbody tr:hover * { color: var(--bg) !important; }
     env: { n: "Môi trường", c: "#2fc6c6" }
   };
   var POL = [
+    { c: "amr", d: "16/12/2026", org: "Vương quốc Anh · Thỏa thuận SPS Anh–EU", h: "Anh sẽ cấm dùng kháng sinh phòng bệnh cho cả nhóm vật nuôi khi thỏa thuận SPS với EU có hiệu lực", p: "Theo DeSmog ngày 16/12, thỏa thuận Vệ sinh và Kiểm dịch động thực vật (SPS) Anh–EU dự kiến có hiệu lực từ tháng 3/2028, còn chờ Westminster và Brussels phê duyệt; khi đó Anh sẽ cấm điều trị dự phòng bằng kháng sinh cho cả nhóm vật nuôi, hạn chế điều trị theo đàn (metaphylaxis) và hàng nhập khẩu phải đạt chuẩn EU. Defra và Ủy ban châu Âu cho biết Điều 57 của Quy định thuốc thú y EU (bắt buộc thu thập dữ liệu dùng kháng sinh ở cấp trang trại) không nằm trong thỏa thuận; các nhóm vận động bày tỏ thất vọng về điểm này.", src: "desmogSPS" },
+    { c: "policy", d: "11/12/2026", org: "New Zealand · MPI / New Zealand Food Safety", h: "New Zealand: quy định chuẩn bị ứng phó lở mồm long móng cho nguyên liệu sữa xuất khẩu đến mốc hiệu lực", p: "Theo trang của Bộ Công nghiệp Cơ bản (MPI), Thông báo sản phẩm động vật \"Foot and Mouth Disease Virus Preparedness: Raw Dairy Material\" ban hành ngày 11/12/2025 và theo lịch có hiệu lực từ 11/12/2026 (12 tháng sau khi ban hành). Thông báo đặt yêu cầu xuất khẩu và cơ chế kiểm soát theo quy định đối với việc thu gom, chế biến nguyên liệu và sản phẩm sữa xuất khẩu nếu virus LMLM xâm nhập New Zealand, theo Luật Sản phẩm động vật 1999.", src: "mpiFMDdairy" },
+    { c: "tech", d: "09/12/2026", org: "Hàn Quốc · Viện Đánh giá Chất lượng Sản phẩm Chăn nuôi", h: "Hàn Quốc ra 4 mô hình AI phản hồi dữ liệu cho người nuôi bò Hanwoo và lợn", p: "Theo The Herald Business ngày 9/12, viện công bố bốn mô hình AI/dữ liệu; phân tích 2.013 con bò Hanwoo hạng 1++ cho thấy giá đấu chênh trung bình 3,82 triệu won mỗi con (khoảng 8.000 won/kg). Năm nay viện đã gửi báo cáo tự chẩn đoán cho 116 trại Hanwoo và dùng khoảng 5.200 con lợn để kiểm tra năng suất đời con; viện dự kiến đưa bốn mô hình ra cả 10 văn phòng và thêm trợ lý AI chăn nuôi vào dịch vụ Chuksanmul One Pass (số liệu do viện phân tích, ước tính).", src: "hbAIfeedback" },
+    { c: "tech", d: "01/12/2026", org: "Hàn Quốc · Viện Đánh giá Chất lượng Sản phẩm Chăn nuôi", h: "Hàn Quốc lên kế hoạch nền tảng AI tích hợp cho đánh giá chất lượng sản phẩm chăn nuôi năm 2027", p: "Theo The Herald Business ngày 1/12, tại cuộc họp lần thứ tư năm 2026 của nhóm thúc đẩy chuyển đổi AI (AX), viện công bố kế hoạch xây dựng nền tảng AI tích hợp và mở rộng hạ tầng GPU vào năm 2027, theo ba chiến lược: đổi mới nghiệp vụ bằng AI, phát triển nền tảng AI bền vững và nâng cao năng lực AX. Trạng thái: đang lập kế hoạch; bài chưa nêu ngân sách hay số lượng GPU.", src: "hbAXplan" },
     { c: "tech", d: "15/12/2026", org: "Hàn Quốc · Cơ quan Đánh giá Chất lượng Sản phẩm Chăn nuôi", h: "Hàn Quốc mở rộng chấm điểm phân hạng thịt bò bằng AI, hướng tới áp dụng toàn bộ từ 2028", p: "Theo Nocut News ngày 15/12 (số liệu do Cơ quan Đánh giá Chất lượng Sản phẩm Chăn nuôi cung cấp), tỷ lệ phân hạng thịt bò bằng AI tăng từ 9,1% lên 49,4%, số lò mổ bò dùng AI tăng từ 35 lên 51 và máy chấm điểm AI đã có ở mọi lò mổ bò; riêng tháng 11 tỷ lệ này vượt 80%. Cơ quan này coi 2027 là năm ổn định hệ thống và đặt mục tiêu áp dụng AI cho toàn bộ việc phân hạng bò từ 2028, đồng thời tăng điểm chấm AI cho lợn từ 13 lên 17 và cho trứng từ 12 lên 22. Trạng thái: đang triển khai.", src: "ncAIGrade" },
     { c: "env", d: "11/12/2026", org: "Mỹ · California (CDFA)", h: "California trao 38,5 triệu USD cho 31 dự án quản lý phân bò sữa theo chương trình Dairy Plus", p: "Theo Fertilizer Daily ngày 11/12, Bộ Nông nghiệp California (CDFA) ngày 7/12 chọn 31 dự án nhận 38,5 triệu USD tài trợ liên bang (qua sáng kiến Advancing Markets for Producers của USDA), kèm 22,72 triệu USD vốn đối ứng; công nghệ gồm lọc sinh học bằng giun (vermifiltration) và tách rắn-lỏng có chất keo tụ. Mức giảm dự kiến là 157.720 tấn CO2 tương đương mỗi năm (ước tính, chưa đo thực tế). Trạng thái: đã chọn dự án, dự kiến bắt đầu từ tháng 3/2027 sau khi tham vấn và đáp ứng yêu cầu liên bang.", src: "fdDairyPlus" },
     { c: "policy", d: "08/12/2026", org: "EU · Ủy ban châu Âu", h: "EU cho phép phụ gia Bacillus velezensis dùng đồng thời với 4 thuốc cầu trùng cho gia cầm và lợn", p: "Quy định thực thi (EU) 2026/2666 ngày 8/12/2026 (đăng Công báo 9/12) sửa đổi giấy phép phụ gia thức ăn Bacillus velezensis ATCC PTA-6737 (chủ sở hữu Kemin Europa N.V.), cho phép dùng cùng các thuốc cầu trùng amprolium, nicarbazin, monensin/nicarbazin và semduramicin. Áp dụng cho gà thịt, gà hậu bị đẻ, gia cầm phụ, chim cảnh, lợn thịt, lợn con, lợn nái và gà tây. Trạng thái: đã thông qua, hiệu lực sau 20 ngày kể từ ngày đăng; sản phẩm hiện có được dùng tiếp đến 29/6/2027 (thức ăn hỗn hợp đến 29/12/2027).", src: "eurlexBvel" },
